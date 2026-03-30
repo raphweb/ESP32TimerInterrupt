@@ -425,11 +425,7 @@ class ESP32TimerInterrupt
 
     void detachInterrupt()
     {
-#if USING_ESP32_C3_TIMERINTERRUPT
-      timer_group_intr_disable(_timerGroup, TIMER_INTR_T0);
-#else    
-      timer_group_intr_disable(_timerGroup, (_timerIndex == 0) ? TIMER_INTR_T0 : TIMER_INTR_T1);
-#endif
+      timer_isr_callback_remove(_timerGroup, _timerIndex);
     }
 
     void disableTimer()
@@ -444,11 +440,7 @@ class ESP32TimerInterrupt
     // Duration (in milliseconds). Duration = 0 or not specified => run indefinitely
     void reattachInterrupt()
     {
-#if USING_ESP32_C3_TIMERINTERRUPT
-      timer_group_intr_enable(_timerGroup, TIMER_INTR_T0);
-#else    
-      timer_group_intr_enable(_timerGroup, (_timerIndex == 0) ? TIMER_INTR_T0 : TIMER_INTR_T1);
-#endif    
+      timer_isr_callback_add(_timerGroup, _timerIndex, _callback, (void *) (uint32_t) _timerNo, 0);
     }
 
     // Duration (in milliseconds). Duration = 0 or not specified => run indefinitely
